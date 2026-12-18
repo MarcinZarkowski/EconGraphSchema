@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+package econgraph.v1;
+
+option go_package = "github.com/MarcinZarkowski/EconGraphSchema/clients/go/v1;econgraphv1";
+
+// A verbatim quote from one SEC filing, checked word for word against the filing text.
+// One row of the filing's evidence file, filings/evidence/{file_accession}.parquet.
+message Evidence {
+    string file_accession = 1;
+    // Unique within the filing's evidence file; edges cite the quote by it.
+    string id = 2;
+    string text = 3;
+    // File name of the filing document the quote is in (e.g. "nvda-20260125.htm"), or "XBRL" for a row of the
+    // filing's tagged XBRL revenue tables.
+    string document = 4;
+    // The segment, region, supplier, commodity, or sector as the filing names it.
+    string mention = 5;
+}
+
+// Points an edge at one Evidence row: the filing's evidence file, then the row with this id.
+message EvidenceReference {
+    string file_accession = 1;
+    string id = 2;
+}

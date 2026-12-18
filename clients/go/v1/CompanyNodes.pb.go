@@ -27,7 +27,7 @@ type CompanyNode struct {
 	Cik           string                 `protobuf:"bytes,2,opt,name=cik,proto3" json:"cik,omitempty"`
 	Ticker        string                 `protobuf:"bytes,3,opt,name=ticker,proto3" json:"ticker,omitempty"`
 	Name          string                 `protobuf:"bytes,4,opt,name=name,proto3" json:"name,omitempty"`
-	CountryIso    string                 `protobuf:"bytes,5,opt,name=country_iso,json=countryIso,proto3" json:"country_iso,omitempty"`
+	CountryIso    []string               `protobuf:"bytes,5,rep,name=country_iso,json=countryIso,proto3" json:"country_iso,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -90,11 +90,11 @@ func (x *CompanyNode) GetName() string {
 	return ""
 }
 
-func (x *CompanyNode) GetCountryIso() string {
+func (x *CompanyNode) GetCountryIso() []string {
 	if x != nil {
 		return x.CountryIso
 	}
-	return ""
+	return nil
 }
 
 type CompanyNodesFile struct {
@@ -168,7 +168,7 @@ const file_CompanyNodes_proto_rawDesc = "" +
 	"\x03cik\x18\x02 \x01(\tR\x03cik\x12\x16\n" +
 	"\x06ticker\x18\x03 \x01(\tR\x06ticker\x12\x12\n" +
 	"\x04name\x18\x04 \x01(\tR\x04name\x12\x1f\n" +
-	"\vcountry_iso\x18\x05 \x01(\tR\n" +
+	"\vcountry_iso\x18\x05 \x03(\tR\n" +
 	"countryIso\"|\n" +
 	"\x10CompanyNodesFile\x12\x18\n" +
 	"\aversion\x18\x01 \x01(\tR\aversion\x12\x1d\n" +

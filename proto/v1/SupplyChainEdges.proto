@@ -4,6 +4,7 @@ package econgraph.v1;
 
 option go_package = "github.com/MarcinZarkowski/EconGraphSchema/clients/go/v1;econgraphv1";
 
+import "Evidence.proto";
 import "SectorNodes.proto";
 
 enum SupplyKind {
@@ -29,6 +30,10 @@ message SupplyChainEdge {
     string from_sector_code = 8;
 
     SectorTaxonomy from_sector_taxonomy = 9;
+
+    // Every quote naming this supplier, commodity, or sector in the filings since the last annual, newest
+    // filing first.
+    repeated EvidenceReference evidence = 10;
 }
 
 message SupplyChainEdgesFile {

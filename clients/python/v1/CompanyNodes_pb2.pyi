@@ -17,8 +17,8 @@ class CompanyNode(_message.Message):
     cik: str
     ticker: str
     name: str
-    country_iso: str
-    def __init__(self, company_key: _Optional[str] = ..., cik: _Optional[str] = ..., ticker: _Optional[str] = ..., name: _Optional[str] = ..., country_iso: _Optional[str] = ...) -> None: ...
+    country_iso: _containers.RepeatedScalarFieldContainer[str]
+    def __init__(self, company_key: _Optional[str] = ..., cik: _Optional[str] = ..., ticker: _Optional[str] = ..., name: _Optional[str] = ..., country_iso: _Optional[_Iterable[str]] = ...) -> None: ...
 
 class CompanyNodesFile(_message.Message):
     __slots__ = ("version", "updated_at", "nodes")

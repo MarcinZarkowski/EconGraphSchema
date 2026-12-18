@@ -81,8 +81,11 @@ type SupplyChainEdge struct {
 	FromCompanyKey           string                 `protobuf:"bytes,7,opt,name=from_company_key,json=fromCompanyKey,proto3" json:"from_company_key,omitempty"`
 	FromSectorCode           string                 `protobuf:"bytes,8,opt,name=from_sector_code,json=fromSectorCode,proto3" json:"from_sector_code,omitempty"`
 	FromSectorTaxonomy       SectorTaxonomy         `protobuf:"varint,9,opt,name=from_sector_taxonomy,json=fromSectorTaxonomy,proto3,enum=econgraph.v1.SectorTaxonomy" json:"from_sector_taxonomy,omitempty"`
-	unknownFields            protoimpl.UnknownFields
-	sizeCache                protoimpl.SizeCache
+	// Every quote naming this supplier, commodity, or sector in the filings since the last annual, newest
+	// filing first.
+	Evidence      []*EvidenceReference `protobuf:"bytes,10,rep,name=evidence,proto3" json:"evidence,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *SupplyChainEdge) Reset() {
@@ -178,6 +181,13 @@ func (x *SupplyChainEdge) GetFromSectorTaxonomy() SectorTaxonomy {
 	return SectorTaxonomy_ICIO
 }
 
+func (x *SupplyChainEdge) GetEvidence() []*EvidenceReference {
+	if x != nil {
+		return x.Evidence
+	}
+	return nil
+}
+
 type SupplyChainEdgesFile struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Version       string                 `protobuf:"bytes,1,opt,name=version,proto3" json:"version,omitempty"`
@@ -242,7 +252,7 @@ var File_SupplyChainEdges_proto protoreflect.FileDescriptor
 
 const file_SupplyChainEdges_proto_rawDesc = "" +
 	"\n" +
-	"\x16SupplyChainEdges.proto\x12\fecongraph.v1\x1a\x11SectorNodes.proto\"\xdd\x03\n" +
+	"\x16SupplyChainEdges.proto\x12\fecongraph.v1\x1a\x0eEvidence.proto\x1a\x11SectorNodes.proto\"\x9a\x04\n" +
 	"\x0fSupplyChainEdge\x126\n" +
 	"\x17supplier_revenue_weight\x18\x01 \x01(\x02R\x15supplierRevenueWeight\x12<\n" +
 	"\x1asupplied_dependency_weight\x18\x02 \x01(\x02R\x18suppliedDependencyWeight\x12$\n" +
@@ -253,7 +263,9 @@ const file_SupplyChainEdges_proto_rawDesc = "" +
 	"\x0ecommodity_code\x18\x06 \x01(\tR\rcommodityCode\x12(\n" +
 	"\x10from_company_key\x18\a \x01(\tR\x0efromCompanyKey\x12(\n" +
 	"\x10from_sector_code\x18\b \x01(\tR\x0efromSectorCode\x12N\n" +
-	"\x14from_sector_taxonomy\x18\t \x01(\x0e2\x1c.econgraph.v1.SectorTaxonomyR\x12fromSectorTaxonomy\"\x84\x01\n" +
+	"\x14from_sector_taxonomy\x18\t \x01(\x0e2\x1c.econgraph.v1.SectorTaxonomyR\x12fromSectorTaxonomy\x12;\n" +
+	"\bevidence\x18\n" +
+	" \x03(\v2\x1f.econgraph.v1.EvidenceReferenceR\bevidence\"\x84\x01\n" +
 	"\x14SupplyChainEdgesFile\x12\x18\n" +
 	"\aversion\x18\x01 \x01(\tR\aversion\x12\x1d\n" +
 	"\n" +
@@ -285,16 +297,18 @@ var file_SupplyChainEdges_proto_goTypes = []any{
 	(*SupplyChainEdge)(nil),      // 1: econgraph.v1.SupplyChainEdge
 	(*SupplyChainEdgesFile)(nil), // 2: econgraph.v1.SupplyChainEdgesFile
 	(SectorTaxonomy)(0),          // 3: econgraph.v1.SectorTaxonomy
+	(*EvidenceReference)(nil),    // 4: econgraph.v1.EvidenceReference
 }
 var file_SupplyChainEdges_proto_depIdxs = []int32{
 	0, // 0: econgraph.v1.SupplyChainEdge.supply_kind:type_name -> econgraph.v1.SupplyKind
 	3, // 1: econgraph.v1.SupplyChainEdge.from_sector_taxonomy:type_name -> econgraph.v1.SectorTaxonomy
-	1, // 2: econgraph.v1.SupplyChainEdgesFile.edges:type_name -> econgraph.v1.SupplyChainEdge
-	3, // [3:3] is the sub-list for method output_type
-	3, // [3:3] is the sub-list for method input_type
-	3, // [3:3] is the sub-list for extension type_name
-	3, // [3:3] is the sub-list for extension extendee
-	0, // [0:3] is the sub-list for field type_name
+	4, // 2: econgraph.v1.SupplyChainEdge.evidence:type_name -> econgraph.v1.EvidenceReference
+	1, // 3: econgraph.v1.SupplyChainEdgesFile.edges:type_name -> econgraph.v1.SupplyChainEdge
+	4, // [4:4] is the sub-list for method output_type
+	4, // [4:4] is the sub-list for method input_type
+	4, // [4:4] is the sub-list for extension type_name
+	4, // [4:4] is the sub-list for extension extendee
+	0, // [0:4] is the sub-list for field type_name
 }
 
 func init() { file_SupplyChainEdges_proto_init() }
@@ -302,6 +316,7 @@ func file_SupplyChainEdges_proto_init() {
 	if File_SupplyChainEdges_proto != nil {
 		return
 	}
+	file_Evidence_proto_init()
 	file_SectorNodes_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{

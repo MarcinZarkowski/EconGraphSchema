@@ -21,6 +21,117 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type GeoProvenance int32
+
+const (
+	GeoProvenance_GEO_PROVENANCE_UNSPECIFIED GeoProvenance = 0
+	GeoProvenance_DISCLOSED_COUNTRY          GeoProvenance = 1
+	GeoProvenance_CARRIED_FORWARD_10K        GeoProvenance = 2
+	GeoProvenance_ESTIMATED_GDP              GeoProvenance = 3
+	GeoProvenance_UNALLOCATED                GeoProvenance = 4
+)
+
+// Enum value maps for GeoProvenance.
+var (
+	GeoProvenance_name = map[int32]string{
+		0: "GEO_PROVENANCE_UNSPECIFIED",
+		1: "DISCLOSED_COUNTRY",
+		2: "CARRIED_FORWARD_10K",
+		3: "ESTIMATED_GDP",
+		4: "UNALLOCATED",
+	}
+	GeoProvenance_value = map[string]int32{
+		"GEO_PROVENANCE_UNSPECIFIED": 0,
+		"DISCLOSED_COUNTRY":          1,
+		"CARRIED_FORWARD_10K":        2,
+		"ESTIMATED_GDP":              3,
+		"UNALLOCATED":                4,
+	}
+)
+
+func (x GeoProvenance) Enum() *GeoProvenance {
+	p := new(GeoProvenance)
+	*p = x
+	return p
+}
+
+func (x GeoProvenance) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (GeoProvenance) Descriptor() protoreflect.EnumDescriptor {
+	return file_MacroRevenueEdges_proto_enumTypes[0].Descriptor()
+}
+
+func (GeoProvenance) Type() protoreflect.EnumType {
+	return &file_MacroRevenueEdges_proto_enumTypes[0]
+}
+
+func (x GeoProvenance) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use GeoProvenance.Descriptor instead.
+func (GeoProvenance) EnumDescriptor() ([]byte, []int) {
+	return file_MacroRevenueEdges_proto_rawDescGZIP(), []int{0}
+}
+
+// Where the sector mix behind an edge comes from.
+type SectorProvenance int32
+
+const (
+	SectorProvenance_SECTOR_PROVENANCE_UNSPECIFIED SectorProvenance = 0
+	// Segments the edge's own filing disclosed.
+	SectorProvenance_DISCLOSED_SEGMENT SectorProvenance = 1
+	// The filing disclosed no segments; the mix is the latest earlier filing's disclosed segments.
+	SectorProvenance_CARRIED_FORWARD_SEGMENT SectorProvenance = 2
+	// No filing disclosed segments; all revenue sits on a segment built from the issuer's industry.
+	SectorProvenance_INDUSTRY_FALLBACK SectorProvenance = 3
+)
+
+// Enum value maps for SectorProvenance.
+var (
+	SectorProvenance_name = map[int32]string{
+		0: "SECTOR_PROVENANCE_UNSPECIFIED",
+		1: "DISCLOSED_SEGMENT",
+		2: "CARRIED_FORWARD_SEGMENT",
+		3: "INDUSTRY_FALLBACK",
+	}
+	SectorProvenance_value = map[string]int32{
+		"SECTOR_PROVENANCE_UNSPECIFIED": 0,
+		"DISCLOSED_SEGMENT":             1,
+		"CARRIED_FORWARD_SEGMENT":       2,
+		"INDUSTRY_FALLBACK":             3,
+	}
+)
+
+func (x SectorProvenance) Enum() *SectorProvenance {
+	p := new(SectorProvenance)
+	*p = x
+	return p
+}
+
+func (x SectorProvenance) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (SectorProvenance) Descriptor() protoreflect.EnumDescriptor {
+	return file_MacroRevenueEdges_proto_enumTypes[1].Descriptor()
+}
+
+func (SectorProvenance) Type() protoreflect.EnumType {
+	return &file_MacroRevenueEdges_proto_enumTypes[1]
+}
+
+func (x SectorProvenance) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use SectorProvenance.Descriptor instead.
+func (SectorProvenance) EnumDescriptor() ([]byte, []int) {
+	return file_MacroRevenueEdges_proto_rawDescGZIP(), []int{1}
+}
+
 type MacroRevenueEdge struct {
 	state                protoimpl.MessageState `protogen:"open.v1"`
 	SectorMarketShare    float32                `protobuf:"fixed32,1,opt,name=sector_market_share,json=sectorMarketShare,proto3" json:"sector_market_share,omitempty"`
@@ -33,8 +144,15 @@ type MacroRevenueEdge struct {
 	SectorTaxonomy       SectorTaxonomy         `protobuf:"varint,8,opt,name=sector_taxonomy,json=sectorTaxonomy,proto3,enum=econgraph.v1.SectorTaxonomy" json:"sector_taxonomy,omitempty"`
 	CountryIso           string                 `protobuf:"bytes,9,opt,name=country_iso,json=countryIso,proto3" json:"country_iso,omitempty"`
 	CompanyKey           string                 `protobuf:"bytes,10,opt,name=company_key,json=companyKey,proto3" json:"company_key,omitempty"`
-	unknownFields        protoimpl.UnknownFields
-	sizeCache            protoimpl.SizeCache
+	GeoProvenance        GeoProvenance          `protobuf:"varint,11,opt,name=geo_provenance,json=geoProvenance,proto3,enum=econgraph.v1.GeoProvenance" json:"geo_provenance,omitempty"`
+	// Rows of the segments mapped to sector_code, from the filing the sector mix comes from.
+	SegmentEvidence []*EvidenceReference `protobuf:"bytes,12,rep,name=segment_evidence,json=segmentEvidence,proto3" json:"segment_evidence,omitempty"`
+	// Rows that gave this country's share: the country row, the regional row split by GDP, or for
+	// CARRIED_FORWARD_10K the earlier annual's country row. Empty for UNALLOCATED.
+	GeographyEvidence []*EvidenceReference `protobuf:"bytes,13,rep,name=geography_evidence,json=geographyEvidence,proto3" json:"geography_evidence,omitempty"`
+	SectorProvenance  SectorProvenance     `protobuf:"varint,14,opt,name=sector_provenance,json=sectorProvenance,proto3,enum=econgraph.v1.SectorProvenance" json:"sector_provenance,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *MacroRevenueEdge) Reset() {
@@ -137,6 +255,34 @@ func (x *MacroRevenueEdge) GetCompanyKey() string {
 	return ""
 }
 
+func (x *MacroRevenueEdge) GetGeoProvenance() GeoProvenance {
+	if x != nil {
+		return x.GeoProvenance
+	}
+	return GeoProvenance_GEO_PROVENANCE_UNSPECIFIED
+}
+
+func (x *MacroRevenueEdge) GetSegmentEvidence() []*EvidenceReference {
+	if x != nil {
+		return x.SegmentEvidence
+	}
+	return nil
+}
+
+func (x *MacroRevenueEdge) GetGeographyEvidence() []*EvidenceReference {
+	if x != nil {
+		return x.GeographyEvidence
+	}
+	return nil
+}
+
+func (x *MacroRevenueEdge) GetSectorProvenance() SectorProvenance {
+	if x != nil {
+		return x.SectorProvenance
+	}
+	return SectorProvenance_SECTOR_PROVENANCE_UNSPECIFIED
+}
+
 type MacroRevenueEdgesFile struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Version       string                 `protobuf:"bytes,1,opt,name=version,proto3" json:"version,omitempty"`
@@ -201,7 +347,7 @@ var File_MacroRevenueEdges_proto protoreflect.FileDescriptor
 
 const file_MacroRevenueEdges_proto_rawDesc = "" +
 	"\n" +
-	"\x17MacroRevenueEdges.proto\x12\fecongraph.v1\x1a\x11SectorNodes.proto\"\xa0\x03\n" +
+	"\x17MacroRevenueEdges.proto\x12\fecongraph.v1\x1a\x0eEvidence.proto\x1a\x11SectorNodes.proto\"\xcd\x05\n" +
 	"\x10MacroRevenueEdge\x12.\n" +
 	"\x13sector_market_share\x18\x01 \x01(\x02R\x11sectorMarketShare\x120\n" +
 	"\x14country_market_share\x18\x02 \x01(\x02R\x12countryMarketShare\x124\n" +
@@ -216,12 +362,27 @@ const file_MacroRevenueEdges_proto_rawDesc = "" +
 	"countryIso\x12\x1f\n" +
 	"\vcompany_key\x18\n" +
 	" \x01(\tR\n" +
-	"companyKey\"\x86\x01\n" +
+	"companyKey\x12B\n" +
+	"\x0egeo_provenance\x18\v \x01(\x0e2\x1b.econgraph.v1.GeoProvenanceR\rgeoProvenance\x12J\n" +
+	"\x10segment_evidence\x18\f \x03(\v2\x1f.econgraph.v1.EvidenceReferenceR\x0fsegmentEvidence\x12N\n" +
+	"\x12geography_evidence\x18\r \x03(\v2\x1f.econgraph.v1.EvidenceReferenceR\x11geographyEvidence\x12K\n" +
+	"\x11sector_provenance\x18\x0e \x01(\x0e2\x1e.econgraph.v1.SectorProvenanceR\x10sectorProvenance\"\x86\x01\n" +
 	"\x15MacroRevenueEdgesFile\x12\x18\n" +
 	"\aversion\x18\x01 \x01(\tR\aversion\x12\x1d\n" +
 	"\n" +
 	"updated_at\x18\x02 \x01(\x03R\tupdatedAt\x124\n" +
-	"\x05edges\x18\x03 \x03(\v2\x1e.econgraph.v1.MacroRevenueEdgeR\x05edgesBFZDgithub.com/MarcinZarkowski/EconGraphSchema/clients/go/v1;econgraphv1b\x06proto3"
+	"\x05edges\x18\x03 \x03(\v2\x1e.econgraph.v1.MacroRevenueEdgeR\x05edges*\x83\x01\n" +
+	"\rGeoProvenance\x12\x1e\n" +
+	"\x1aGEO_PROVENANCE_UNSPECIFIED\x10\x00\x12\x15\n" +
+	"\x11DISCLOSED_COUNTRY\x10\x01\x12\x17\n" +
+	"\x13CARRIED_FORWARD_10K\x10\x02\x12\x11\n" +
+	"\rESTIMATED_GDP\x10\x03\x12\x0f\n" +
+	"\vUNALLOCATED\x10\x04*\x80\x01\n" +
+	"\x10SectorProvenance\x12!\n" +
+	"\x1dSECTOR_PROVENANCE_UNSPECIFIED\x10\x00\x12\x15\n" +
+	"\x11DISCLOSED_SEGMENT\x10\x01\x12\x1b\n" +
+	"\x17CARRIED_FORWARD_SEGMENT\x10\x02\x12\x15\n" +
+	"\x11INDUSTRY_FALLBACK\x10\x03BFZDgithub.com/MarcinZarkowski/EconGraphSchema/clients/go/v1;econgraphv1b\x06proto3"
 
 var (
 	file_MacroRevenueEdges_proto_rawDescOnce sync.Once
@@ -235,20 +396,28 @@ func file_MacroRevenueEdges_proto_rawDescGZIP() []byte {
 	return file_MacroRevenueEdges_proto_rawDescData
 }
 
+var file_MacroRevenueEdges_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
 var file_MacroRevenueEdges_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
 var file_MacroRevenueEdges_proto_goTypes = []any{
-	(*MacroRevenueEdge)(nil),      // 0: econgraph.v1.MacroRevenueEdge
-	(*MacroRevenueEdgesFile)(nil), // 1: econgraph.v1.MacroRevenueEdgesFile
-	(SectorTaxonomy)(0),           // 2: econgraph.v1.SectorTaxonomy
+	(GeoProvenance)(0),            // 0: econgraph.v1.GeoProvenance
+	(SectorProvenance)(0),         // 1: econgraph.v1.SectorProvenance
+	(*MacroRevenueEdge)(nil),      // 2: econgraph.v1.MacroRevenueEdge
+	(*MacroRevenueEdgesFile)(nil), // 3: econgraph.v1.MacroRevenueEdgesFile
+	(SectorTaxonomy)(0),           // 4: econgraph.v1.SectorTaxonomy
+	(*EvidenceReference)(nil),     // 5: econgraph.v1.EvidenceReference
 }
 var file_MacroRevenueEdges_proto_depIdxs = []int32{
-	2, // 0: econgraph.v1.MacroRevenueEdge.sector_taxonomy:type_name -> econgraph.v1.SectorTaxonomy
-	0, // 1: econgraph.v1.MacroRevenueEdgesFile.edges:type_name -> econgraph.v1.MacroRevenueEdge
-	2, // [2:2] is the sub-list for method output_type
-	2, // [2:2] is the sub-list for method input_type
-	2, // [2:2] is the sub-list for extension type_name
-	2, // [2:2] is the sub-list for extension extendee
-	0, // [0:2] is the sub-list for field type_name
+	4, // 0: econgraph.v1.MacroRevenueEdge.sector_taxonomy:type_name -> econgraph.v1.SectorTaxonomy
+	0, // 1: econgraph.v1.MacroRevenueEdge.geo_provenance:type_name -> econgraph.v1.GeoProvenance
+	5, // 2: econgraph.v1.MacroRevenueEdge.segment_evidence:type_name -> econgraph.v1.EvidenceReference
+	5, // 3: econgraph.v1.MacroRevenueEdge.geography_evidence:type_name -> econgraph.v1.EvidenceReference
+	1, // 4: econgraph.v1.MacroRevenueEdge.sector_provenance:type_name -> econgraph.v1.SectorProvenance
+	2, // 5: econgraph.v1.MacroRevenueEdgesFile.edges:type_name -> econgraph.v1.MacroRevenueEdge
+	6, // [6:6] is the sub-list for method output_type
+	6, // [6:6] is the sub-list for method input_type
+	6, // [6:6] is the sub-list for extension type_name
+	6, // [6:6] is the sub-list for extension extendee
+	0, // [0:6] is the sub-list for field type_name
 }
 
 func init() { file_MacroRevenueEdges_proto_init() }
@@ -256,19 +425,21 @@ func file_MacroRevenueEdges_proto_init() {
 	if File_MacroRevenueEdges_proto != nil {
 		return
 	}
+	file_Evidence_proto_init()
 	file_SectorNodes_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_MacroRevenueEdges_proto_rawDesc), len(file_MacroRevenueEdges_proto_rawDesc)),
-			NumEnums:      0,
+			NumEnums:      2,
 			NumMessages:   2,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
 		GoTypes:           file_MacroRevenueEdges_proto_goTypes,
 		DependencyIndexes: file_MacroRevenueEdges_proto_depIdxs,
+		EnumInfos:         file_MacroRevenueEdges_proto_enumTypes,
 		MessageInfos:      file_MacroRevenueEdges_proto_msgTypes,
 	}.Build()
 	File_MacroRevenueEdges_proto = out.File

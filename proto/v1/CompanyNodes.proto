@@ -9,7 +9,7 @@ message CompanyNode {
     string cik = 2;
     string ticker = 3;
     string name = 4;
-    string country_iso = 5;
+    repeated string country_iso = 5;
 }
 
 message CompanyNodesFile {

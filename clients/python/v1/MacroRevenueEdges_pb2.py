@@ -22,10 +22,11 @@ _runtime_version.ValidateProtobufRuntimeVersion(
 _sym_db = _symbol_database.Default()
 
 
+import Evidence_pb2 as Evidence__pb2
 import SectorNodes_pb2 as SectorNodes__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x17MacroRevenueEdges.proto\x12\x0c\x65\x63ongraph.v1\x1a\x11SectorNodes.proto\"\x95\x02\n\x10MacroRevenueEdge\x12\x1b\n\x13sector_market_share\x18\x01 \x01(\x02\x12\x1c\n\x14\x63ountry_market_share\x18\x02 \x01(\x02\x12\x1e\n\x16\x63ompany_revenue_weight\x18\x03 \x01(\x02\x12\x0f\n\x07revenue\x18\x04 \x01(\x01\x12\x10\n\x08\x63urrency\x18\x05 \x01(\t\x12\r\n\x05scale\x18\x06 \x01(\x03\x12\x13\n\x0bsector_code\x18\x07 \x01(\t\x12\x35\n\x0fsector_taxonomy\x18\x08 \x01(\x0e\x32\x1c.econgraph.v1.SectorTaxonomy\x12\x13\n\x0b\x63ountry_iso\x18\t \x01(\t\x12\x13\n\x0b\x63ompany_key\x18\n \x01(\t\"k\n\x15MacroRevenueEdgesFile\x12\x0f\n\x07version\x18\x01 \x01(\t\x12\x12\n\nupdated_at\x18\x02 \x01(\x03\x12-\n\x05\x65\x64ges\x18\x03 \x03(\x0b\x32\x1e.econgraph.v1.MacroRevenueEdgeBFZDgithub.com/MarcinZarkowski/EconGraphSchema/clients/go/v1;econgraphv1b\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x17MacroRevenueEdges.proto\x12\x0c\x65\x63ongraph.v1\x1a\x0e\x45vidence.proto\x1a\x11SectorNodes.proto\"\xfd\x03\n\x10MacroRevenueEdge\x12\x1b\n\x13sector_market_share\x18\x01 \x01(\x02\x12\x1c\n\x14\x63ountry_market_share\x18\x02 \x01(\x02\x12\x1e\n\x16\x63ompany_revenue_weight\x18\x03 \x01(\x02\x12\x0f\n\x07revenue\x18\x04 \x01(\x01\x12\x10\n\x08\x63urrency\x18\x05 \x01(\t\x12\r\n\x05scale\x18\x06 \x01(\x03\x12\x13\n\x0bsector_code\x18\x07 \x01(\t\x12\x35\n\x0fsector_taxonomy\x18\x08 \x01(\x0e\x32\x1c.econgraph.v1.SectorTaxonomy\x12\x13\n\x0b\x63ountry_iso\x18\t \x01(\t\x12\x13\n\x0b\x63ompany_key\x18\n \x01(\t\x12\x33\n\x0egeo_provenance\x18\x0b \x01(\x0e\x32\x1b.econgraph.v1.GeoProvenance\x12\x39\n\x10segment_evidence\x18\x0c \x03(\x0b\x32\x1f.econgraph.v1.EvidenceReference\x12;\n\x12geography_evidence\x18\r \x03(\x0b\x32\x1f.econgraph.v1.EvidenceReference\x12\x39\n\x11sector_provenance\x18\x0e \x01(\x0e\x32\x1e.econgraph.v1.SectorProvenance\"k\n\x15MacroRevenueEdgesFile\x12\x0f\n\x07version\x18\x01 \x01(\t\x12\x12\n\nupdated_at\x18\x02 \x01(\x03\x12-\n\x05\x65\x64ges\x18\x03 \x03(\x0b\x32\x1e.econgraph.v1.MacroRevenueEdge*\x83\x01\n\rGeoProvenance\x12\x1e\n\x1aGEO_PROVENANCE_UNSPECIFIED\x10\x00\x12\x15\n\x11\x44ISCLOSED_COUNTRY\x10\x01\x12\x17\n\x13\x43\x41RRIED_FORWARD_10K\x10\x02\x12\x11\n\rESTIMATED_GDP\x10\x03\x12\x0f\n\x0bUNALLOCATED\x10\x04*\x80\x01\n\x10SectorProvenance\x12!\n\x1dSECTOR_PROVENANCE_UNSPECIFIED\x10\x00\x12\x15\n\x11\x44ISCLOSED_SEGMENT\x10\x01\x12\x1b\n\x17\x43\x41RRIED_FORWARD_SEGMENT\x10\x02\x12\x15\n\x11INDUSTRY_FALLBACK\x10\x03\x42\x46ZDgithub.com/MarcinZarkowski/EconGraphSchema/clients/go/v1;econgraphv1b\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -33,8 +34,12 @@ _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'MacroRevenueEdges_pb2', _gl
 if not _descriptor._USE_C_DESCRIPTORS:
   _globals['DESCRIPTOR']._loaded_options = None
   _globals['DESCRIPTOR']._serialized_options = b'ZDgithub.com/MarcinZarkowski/EconGraphSchema/clients/go/v1;econgraphv1'
-  _globals['_MACROREVENUEEDGE']._serialized_start=61
-  _globals['_MACROREVENUEEDGE']._serialized_end=338
-  _globals['_MACROREVENUEEDGESFILE']._serialized_start=340
-  _globals['_MACROREVENUEEDGESFILE']._serialized_end=447
+  _globals['_GEOPROVENANCE']._serialized_start=698
+  _globals['_GEOPROVENANCE']._serialized_end=829
+  _globals['_SECTORPROVENANCE']._serialized_start=832
+  _globals['_SECTORPROVENANCE']._serialized_end=960
+  _globals['_MACROREVENUEEDGE']._serialized_start=77
+  _globals['_MACROREVENUEEDGE']._serialized_end=586
+  _globals['_MACROREVENUEEDGESFILE']._serialized_start=588
+  _globals['_MACROREVENUEEDGESFILE']._serialized_end=695
 # @@protoc_insertion_point(module_scope)

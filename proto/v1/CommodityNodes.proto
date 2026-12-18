@@ -7,8 +7,12 @@ option go_package = "github.com/MarcinZarkowski/EconGraphSchema/clients/go/v1;ec
 message CommodityNode {
     string commodity_code = 1;
     string name = 2;
-    string bea_sector_code = 3;
-    string icio_sector_code = 4;
+    string category = 3;
+    string agency = 4;
+    string bea_sector_code = 5;
+    string icio_sector_code = 6;
+    bool is_custom = 7;
+    string description = 8;
 }
 
 message CommodityNodesFile {

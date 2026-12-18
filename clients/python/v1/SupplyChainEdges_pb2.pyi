@@ -1,3 +1,4 @@
+import Evidence_pb2 as _Evidence_pb2
 import SectorNodes_pb2 as _SectorNodes_pb2
 from google.protobuf.internal import containers as _containers
 from google.protobuf.internal import enum_type_wrapper as _enum_type_wrapper
@@ -18,7 +19,7 @@ COMPANY: SupplyKind
 SECTOR: SupplyKind
 
 class SupplyChainEdge(_message.Message):
-    __slots__ = ("supplier_revenue_weight", "supplied_dependency_weight", "to_company_key", "from_country_iso", "supply_kind", "commodity_code", "from_company_key", "from_sector_code", "from_sector_taxonomy")
+    __slots__ = ("supplier_revenue_weight", "supplied_dependency_weight", "to_company_key", "from_country_iso", "supply_kind", "commodity_code", "from_company_key", "from_sector_code", "from_sector_taxonomy", "evidence")
     SUPPLIER_REVENUE_WEIGHT_FIELD_NUMBER: _ClassVar[int]
     SUPPLIED_DEPENDENCY_WEIGHT_FIELD_NUMBER: _ClassVar[int]
     TO_COMPANY_KEY_FIELD_NUMBER: _ClassVar[int]
@@ -28,6 +29,7 @@ class SupplyChainEdge(_message.Message):
     FROM_COMPANY_KEY_FIELD_NUMBER: _ClassVar[int]
     FROM_SECTOR_CODE_FIELD_NUMBER: _ClassVar[int]
     FROM_SECTOR_TAXONOMY_FIELD_NUMBER: _ClassVar[int]
+    EVIDENCE_FIELD_NUMBER: _ClassVar[int]
     supplier_revenue_weight: float
     supplied_dependency_weight: float
     to_company_key: str
@@ -37,7 +39,8 @@ class SupplyChainEdge(_message.Message):
     from_company_key: str
     from_sector_code: str
     from_sector_taxonomy: _SectorNodes_pb2.SectorTaxonomy
-    def __init__(self, supplier_revenue_weight: _Optional[float] = ..., supplied_dependency_weight: _Optional[float] = ..., to_company_key: _Optional[str] = ..., from_country_iso: _Optional[str] = ..., supply_kind: _Optional[_Union[SupplyKind, str]] = ..., commodity_code: _Optional[str] = ..., from_company_key: _Optional[str] = ..., from_sector_code: _Optional[str] = ..., from_sector_taxonomy: _Optional[_Union[_SectorNodes_pb2.SectorTaxonomy, str]] = ...) -> None: ...
+    evidence: _containers.RepeatedCompositeFieldContainer[_Evidence_pb2.EvidenceReference]
+    def __init__(self, supplier_revenue_weight: _Optional[float] = ..., supplied_dependency_weight: _Optional[float] = ..., to_company_key: _Optional[str] = ..., from_country_iso: _Optional[str] = ..., supply_kind: _Optional[_Union[SupplyKind, str]] = ..., commodity_code: _Optional[str] = ..., from_company_key: _Optional[str] = ..., from_sector_code: _Optional[str] = ..., from_sector_taxonomy: _Optional[_Union[_SectorNodes_pb2.SectorTaxonomy, str]] = ..., evidence: _Optional[_Iterable[_Union[_Evidence_pb2.EvidenceReference, _Mapping]]] = ...) -> None: ...
 
 class SupplyChainEdgesFile(_message.Message):
     __slots__ = ("version", "updated_at", "edges")

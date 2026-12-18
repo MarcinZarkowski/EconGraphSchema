@@ -4,7 +4,27 @@ package econgraph.v1;
 
 option go_package = "github.com/MarcinZarkowski/EconGraphSchema/clients/go/v1;econgraphv1";
 
+import "Evidence.proto";
 import "SectorNodes.proto";
+
+enum GeoProvenance {
+    GEO_PROVENANCE_UNSPECIFIED = 0;
+    DISCLOSED_COUNTRY = 1;
+    CARRIED_FORWARD_10K = 2;
+    ESTIMATED_GDP = 3;
+    UNALLOCATED = 4;
+}
+
+// Where the sector mix behind an edge comes from.
+enum SectorProvenance {
+    SECTOR_PROVENANCE_UNSPECIFIED = 0;
+    // Segments the edge's own filing disclosed.
+    DISCLOSED_SEGMENT = 1;
+    // The filing disclosed no segments; the mix is the latest earlier filing's disclosed segments.
+    CARRIED_FORWARD_SEGMENT = 2;
+    // No filing disclosed segments; all revenue sits on a segment built from the issuer's industry.
+    INDUSTRY_FALLBACK = 3;
+}
 
 message MacroRevenueEdge {
     float sector_market_share = 1;
@@ -19,6 +39,14 @@ message MacroRevenueEdge {
     SectorTaxonomy sector_taxonomy = 8;
     string country_iso = 9;
     string company_key = 10;
+    GeoProvenance geo_provenance = 11;
+
+    // Rows of the segments mapped to sector_code, from the filing the sector mix comes from.
+    repeated EvidenceReference segment_evidence = 12;
+    // Rows that gave this country's share: the country row, the regional row split by GDP, or for
+    // CARRIED_FORWARD_10K the earlier annual's country row. Empty for UNALLOCATED.
+    repeated EvidenceReference geography_evidence = 13;
+    SectorProvenance sector_provenance = 14;
 }
 
 message MacroRevenueEdgesFile {

@@ -25,8 +25,12 @@ type CommodityNode struct {
 	state          protoimpl.MessageState `protogen:"open.v1"`
 	CommodityCode  string                 `protobuf:"bytes,1,opt,name=commodity_code,json=commodityCode,proto3" json:"commodity_code,omitempty"`
 	Name           string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	BeaSectorCode  string                 `protobuf:"bytes,3,opt,name=bea_sector_code,json=beaSectorCode,proto3" json:"bea_sector_code,omitempty"`
-	IcioSectorCode string                 `protobuf:"bytes,4,opt,name=icio_sector_code,json=icioSectorCode,proto3" json:"icio_sector_code,omitempty"`
+	Category       string                 `protobuf:"bytes,3,opt,name=category,proto3" json:"category,omitempty"`
+	Agency         string                 `protobuf:"bytes,4,opt,name=agency,proto3" json:"agency,omitempty"`
+	BeaSectorCode  string                 `protobuf:"bytes,5,opt,name=bea_sector_code,json=beaSectorCode,proto3" json:"bea_sector_code,omitempty"`
+	IcioSectorCode string                 `protobuf:"bytes,6,opt,name=icio_sector_code,json=icioSectorCode,proto3" json:"icio_sector_code,omitempty"`
+	IsCustom       bool                   `protobuf:"varint,7,opt,name=is_custom,json=isCustom,proto3" json:"is_custom,omitempty"`
+	Description    string                 `protobuf:"bytes,8,opt,name=description,proto3" json:"description,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
@@ -75,6 +79,20 @@ func (x *CommodityNode) GetName() string {
 	return ""
 }
 
+func (x *CommodityNode) GetCategory() string {
+	if x != nil {
+		return x.Category
+	}
+	return ""
+}
+
+func (x *CommodityNode) GetAgency() string {
+	if x != nil {
+		return x.Agency
+	}
+	return ""
+}
+
 func (x *CommodityNode) GetBeaSectorCode() string {
 	if x != nil {
 		return x.BeaSectorCode
@@ -85,6 +103,20 @@ func (x *CommodityNode) GetBeaSectorCode() string {
 func (x *CommodityNode) GetIcioSectorCode() string {
 	if x != nil {
 		return x.IcioSectorCode
+	}
+	return ""
+}
+
+func (x *CommodityNode) GetIsCustom() bool {
+	if x != nil {
+		return x.IsCustom
+	}
+	return false
+}
+
+func (x *CommodityNode) GetDescription() string {
+	if x != nil {
+		return x.Description
 	}
 	return ""
 }
@@ -153,12 +185,16 @@ var File_CommodityNodes_proto protoreflect.FileDescriptor
 
 const file_CommodityNodes_proto_rawDesc = "" +
 	"\n" +
-	"\x14CommodityNodes.proto\x12\fecongraph.v1\"\x9c\x01\n" +
+	"\x14CommodityNodes.proto\x12\fecongraph.v1\"\x8f\x02\n" +
 	"\rCommodityNode\x12%\n" +
 	"\x0ecommodity_code\x18\x01 \x01(\tR\rcommodityCode\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name\x12&\n" +
-	"\x0fbea_sector_code\x18\x03 \x01(\tR\rbeaSectorCode\x12(\n" +
-	"\x10icio_sector_code\x18\x04 \x01(\tR\x0eicioSectorCode\"\x80\x01\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1a\n" +
+	"\bcategory\x18\x03 \x01(\tR\bcategory\x12\x16\n" +
+	"\x06agency\x18\x04 \x01(\tR\x06agency\x12&\n" +
+	"\x0fbea_sector_code\x18\x05 \x01(\tR\rbeaSectorCode\x12(\n" +
+	"\x10icio_sector_code\x18\x06 \x01(\tR\x0eicioSectorCode\x12\x1b\n" +
+	"\tis_custom\x18\a \x01(\bR\bisCustom\x12 \n" +
+	"\vdescription\x18\b \x01(\tR\vdescription\"\x80\x01\n" +
 	"\x12CommodityNodesFile\x12\x18\n" +
 	"\aversion\x18\x01 \x01(\tR\aversion\x12\x1d\n" +
 	"\n" +

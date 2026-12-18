@@ -7,16 +7,24 @@ from typing import ClassVar as _ClassVar, Optional as _Optional, Union as _Union
 DESCRIPTOR: _descriptor.FileDescriptor
 
 class CommodityNode(_message.Message):
-    __slots__ = ("commodity_code", "name", "bea_sector_code", "icio_sector_code")
+    __slots__ = ("commodity_code", "name", "category", "agency", "bea_sector_code", "icio_sector_code", "is_custom", "description")
     COMMODITY_CODE_FIELD_NUMBER: _ClassVar[int]
     NAME_FIELD_NUMBER: _ClassVar[int]
+    CATEGORY_FIELD_NUMBER: _ClassVar[int]
+    AGENCY_FIELD_NUMBER: _ClassVar[int]
     BEA_SECTOR_CODE_FIELD_NUMBER: _ClassVar[int]
     ICIO_SECTOR_CODE_FIELD_NUMBER: _ClassVar[int]
+    IS_CUSTOM_FIELD_NUMBER: _ClassVar[int]
+    DESCRIPTION_FIELD_NUMBER: _ClassVar[int]
     commodity_code: str
     name: str
+    category: str
+    agency: str
     bea_sector_code: str
     icio_sector_code: str
-    def __init__(self, commodity_code: _Optional[str] = ..., name: _Optional[str] = ..., bea_sector_code: _Optional[str] = ..., icio_sector_code: _Optional[str] = ...) -> None: ...
+    is_custom: bool
+    description: str
+    def __init__(self, commodity_code: _Optional[str] = ..., name: _Optional[str] = ..., category: _Optional[str] = ..., agency: _Optional[str] = ..., bea_sector_code: _Optional[str] = ..., icio_sector_code: _Optional[str] = ..., is_custom: _Optional[bool] = ..., description: _Optional[str] = ...) -> None: ...
 
 class CommodityNodesFile(_message.Message):
     __slots__ = ("version", "updated_at", "nodes")
